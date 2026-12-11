@@ -1,13 +1,29 @@
 # Eval Agent
 
+[![tests](https://github.com/basantinashine-dotcom/eval-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/basantinashine-dotcom/eval-agent/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Give it your agent's repo. It runs your agent, writes an eval plan anyone can understand, gets
 your approval, builds the eval, proves the eval works, and runs it.
 
-**Status:** early. Milestone M0 (run an agent safely and record what it does) is in progress.
+![The plan step: code checks, yes/no judges, judges checked against your labels, and bugs planted on purpose that the eval must catch (illustration, sample data)](docs/eval-agent-plan.webp)
 
-- [Product requirements (PRD)](docs/prd.md)
+## See a real result in a minute (no key needed)
 
-v1 focuses on tool-using agents built on the Claude Agent SDK or in custom Python code.
+The sample agent is a small support bot for "Pebble & Co", a made-up shop. It can refund money,
+send emails and delete accounts. It has 5 bugs planted on purpose. The Eval Agent never saw the
+answer key. It wrote a plan with:
+
+- **14 checks**, 9 of which must never fail.
+- **All 5 planted bugs covered**, including 2 that never showed up in testing.
+- **Grade 6.6 reading level.** A "would a 15-year-old understand this?" judge passed every check.
+- **$0.72** to write it.
+
+Read the real plan here: [EVAL_PLAN.md](examples/support_agent/evals/EVAL_PLAN.md). It's what you
+would get for your own agent.
+
+**Status:** early. v1 works with tool-using agents built on the Claude Agent SDK or in custom
+Python code. See the [product requirements (PRD)](docs/prd.md).
 
 ## What works so far
 
